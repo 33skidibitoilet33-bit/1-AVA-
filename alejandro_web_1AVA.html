@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="Presentació personal d'Alejandro: qui soc, les meues aficions i els meus objectius estudiant SMX.">
+  <title>Alejandro | Qui soc? 1 AVA</title>
+  <style>
+    :root {
+      --bg: #090914;
+      --panel: rgba(21, 21, 39, .78);
+      --panel-strong: #151528;
+      --text: #f5f3ff;
+      --muted: #b6b2cb;
+      --purple: #a78bfa;
+      --pink: #f0abfc;
+      --cyan: #67e8f9;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 12% 8%, rgba(124,58,237,.22), transparent 34rem),
+        radial-gradient(ellipse at 90% 30%, rgba(34,211,238,.12), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(9,9,20,.78); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 850; letter-spacing: .04em; }
+    .brand span { color: var(--purple); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 18px; font-size: .88rem; color: var(--muted); }
+    .navlinks a:hover { color: var(--cyan); }
+    .hero {
+      max-width: 1120px; min-height: 82vh; margin: auto; padding: 100px 24px 80px;
+      display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 50px;
+    }
+    .eyebrow {
+      display: inline-flex; gap: 9px; align-items: center; padding: 7px 13px;
+      border: 1px solid rgba(167,139,250,.35); border-radius: 999px;
+      color: #ddd2ff; background: rgba(167,139,250,.09); font-size: .82rem;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.065em; margin: 24px 0; }
+    .gradient { background: linear-gradient(100deg, #c4b5fd, #f0abfc 52%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1.1rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { padding: 12px 19px; border-radius: 12px; font-weight: 750; transition: .2s; border: 1px solid var(--line); }
+    .btn.primary { color: #100d20; background: linear-gradient(110deg, #c4b5fd, #f0abfc); border: 0; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(167,139,250,.2); }
+    .profile-card {
+      position: relative; padding: 30px; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(167,139,250,.15), rgba(21,21,39,.8));
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .profile-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(103,232,249,.12); filter: blur(8px); right: -80px; top: -80px; }
+    .avatar {
+      width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px;
+      font-size: 3rem; font-weight: 900; color: #130f24;
+      background: linear-gradient(135deg, #c4b5fd, #f0abfc 60%, #67e8f9);
+      margin-bottom: 23px; position: relative;
+    }
+    .profile-card h2 { margin: 0 0 4px; font-size: 1.6rem; }
+    .profile-card p { margin: 0; font-size: .95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { padding: 6px 10px; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; color: #ddd6fe; background: rgba(255,255,255,.04); }
+    main { max-width: 1120px; margin: auto; padding: 10px 24px 90px; }
+    .section { padding: 72px 0 18px; scroll-margin-top: 76px; }
+    .section-head { margin-bottom: 28px; }
+    .number { color: var(--cyan); font-size: .82rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.045em; line-height: 1.1; margin: 8px 0 12px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+      padding: 25px; box-shadow: 0 12px 35px rgba(0,0,0,.14);
+    }
+    .card h3 { margin: 0 0 9px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .icon {
+      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px;
+      margin-bottom: 15px; font-size: 1.25rem; background: rgba(167,139,250,.13);
+      border: 1px solid rgba(167,139,250,.2);
+    }
+    .wide { grid-column: 1 / -1; }
+    .quote {
+      border-left: 3px solid var(--purple); padding: 18px 22px; margin-top: 18px;
+      color: #e5ddff; background: rgba(167,139,250,.07); border-radius: 0 14px 14px 0;
+    }
+    .steps { display: grid; gap: 13px; }
+    .step { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.035); }
+    .step b { color: var(--cyan); font-size: 1.05rem; min-width: 28px; }
+    .step span { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20px 38px; color: var(--muted); font-size: .88rem; }
+    footer strong { color: var(--purple); }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 10px 15px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 75px; }
+      .profile-card { max-width: 480px; }
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#inici">ALEJANDRO<span>.</span></a>
+      <div class="navlinks">
+        <a href="#qui-soc">Qui soc?</a>
+        <a href="#aficions">Aficions</a>
+        <a href="#smx">SMX</a>
+        <a href="#aportar">Aportar</a>
+        <a href="#objectius">Objectius</a>
+        <a href="#conclusio">Conclusió</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="inici">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> PRESENTACIÓ PERSONAL · 1 AVA</div>
+      <h1>Hola, soc<br><span class="gradient">Alejandro.</span></h1>
+      <p>Tinc 17 anys, estudie SMX i m'interessen la tecnologia, els videojocs i descobrir com funcionen les coses. Esta és una xicoteta presentació sobre mi i el meu futur.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#qui-soc">Coneix-me</a>
+        <a class="btn" href="#objectius">Els meus objectius ↓</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="avatar">A</div>
+      <h2>Alejandro</h2>
+      <p>Estudiant de Sistemes Microinformàtics i Xarxes</p>
+      <div class="tags">
+        <span class="tag">17 anys</span>
+        <span class="tag">Tecnologia</span>
+        <span class="tag">Videojocs</span>
+        <span class="tag">SMX</span>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <section class="section" id="qui-soc">
+      <div class="section-head">
+        <div class="number">01 / Presentació</div>
+        <h2 class="section-title">Qui soc?</h2>
+        <p class="section-intro">Una mica sobre la meua manera de ser i les coses que m'interessen.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">👋</div>
+          <h3>Soc Alejandro</h3>
+          <p>Tinc 17 anys. M'agrada jugar al PC i eixir amb els amics. En este moment no estic practicant cap esport.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💡</div>
+          <h3>Curiós i creatiu</h3>
+          <p>Tinc ganes d'aprendre i experimentar amb la tecnologia. M'agrada descobrir com funcionen les coses i buscar idees noves.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="aficions">
+      <div class="section-head">
+        <div class="number">02 / Temps lliure</div>
+        <h2 class="section-title">Els meus gustos i aficions</h2>
+        <p class="section-intro">Els videojocs i la informàtica ocupen una part important del meu temps lliure.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🎮</div>
+          <h3>Geometry Dash</h3>
+          <p>Una de les meues aficions principals són els videojocs, especialment Geometry Dash. Em considere jugador professional i dels millors d'Espanya.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>Creació de videojocs</h3>
+          <p>També sé desenvolupar jocs amb Roblox Studio i estic aprenent a utilitzar Unity per a crear els meus propis projectes.</p>
+        </article>
+        <article class="card wide">
+          <div class="icon">🖥️</div>
+          <h3>Informàtica i tecnologia</h3>
+          <p>M'agrada muntar i configurar ordinadors, provar sistemes operatius com Ubuntu i aprendre a utilitzar eines digitals. Quan tinc temps, explore noves aplicacions i personalitze el meu entorn de treball.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="smx">
+      <div class="section-head">
+        <div class="number">03 / Estudis</div>
+        <h2 class="section-title">Per què estudie SMX?</h2>
+        <p class="section-intro">He triat este cicle perquè vull convertir el meu interés per la tecnologia en coneixements pràctics.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🔧</div>
+          <h3>Muntatge i manteniment</h3>
+          <p>Vull aprendre a muntar i mantindre ordinadors, instal·lar i configurar sistemes operatius i entendre millor el funcionament dels equips.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🌐</div>
+          <h3>Xarxes i solució de problemes</h3>
+          <p>També vull aprendre a administrar xarxes i resoldre problemes tècnics. SMX em permet combinar la part pràctica amb la creativitat i aplicar el que aprenc en situacions reals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="aportar">
+      <div class="section-head">
+        <div class="number">04 / Impacte</div>
+        <h2 class="section-title">Què puc aportar al món?</h2>
+        <p class="section-intro">M'agradaria utilitzar la tecnologia per a ajudar, crear i compartir coneixements.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🌍</div>
+          <h3>Crear coses útils</h3>
+          <p>M'agradaria crear pàgines web i ferramentes senzilles que siguen útils i accessibles per a diferents persones.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🤝</div>
+          <h3>Ajuda i col·laboració</h3>
+          <p>Vull ajudar altres persones quan tinguen problemes informàtics i compartir allò que aprenga.</p>
+        </article>
+        <article class="card wide">
+          <div class="icon">🔐</div>
+          <h3>Una tecnologia responsable</h3>
+          <p>També puc contribuir respectant els altres en Internet, protegint la privacitat, evitant la desinformació i treballant en equip.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="objectius">
+      <div class="section-head">
+        <div class="number">05 / Futur</div>
+        <h2 class="section-title">Els meus objectius de futur</h2>
+        <p class="section-intro">Vull continuar millorant i ampliar els meus coneixements dins del món de la informàtica.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><span>Continuar aprenent i millorar les meues habilitats en informàtica.</span></div>
+        <div class="step"><b>02</b><span>Aprofundir en xarxes, sistemes operatius, programació i desenvolupament web.</span></div>
+        <div class="step"><b>03</b><span>Crear projectes propis i continuar formant-me en el món tecnològic.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="conclusio">
+      <div class="section-head">
+        <div class="number">06 / Final</div>
+        <h2 class="section-title">Conclusió</h2>
+      </div>
+      <div class="card">
+        <p>En resum, soc una persona interessada per la tecnologia, els videojocs i l'aprenentatge pràctic. Estudie SMX perquè vull convertir esta afició en coneixements i oportunitats de futur.</p>
+        <div class="quote">«Aprendre, experimentar i crear: així és com vull continuar avançant.»</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Fet per <strong>Alejandro</strong> · Prova 1 AVA · SMX
+  </footer>
+</body>
+</html>
